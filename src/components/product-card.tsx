@@ -74,14 +74,14 @@ export default function ProductCard({ product, compact = false }: ProductCardPro
       className="group flex flex-col bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition border border-[var(--sage-light)]"
     >
       {/* Image */}
-      <div className="relative aspect-square bg-[var(--cream)] overflow-hidden p-2">
+      <div className="relative aspect-square bg-[var(--cream)] overflow-hidden">
         {imgUrl ? (
           <Image
             src={imgUrl}
             alt={product.name}
             fill
             sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-            className="object-contain group-hover:scale-105 transition-transform duration-300"
+            className="object-cover group-hover:scale-105 transition-transform duration-300"
           />
         ) : (
           <div className="w-full h-full flex items-center justify-center text-stone-300 text-5xl">🍬</div>
