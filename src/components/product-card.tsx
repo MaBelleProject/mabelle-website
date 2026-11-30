@@ -74,7 +74,7 @@ export default function ProductCard({ product, compact = false }: ProductCardPro
       className="group flex flex-col bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition border border-[var(--sage-light)]"
     >
       {/* Image */}
-      <div className="relative aspect-square bg-[var(--cream)] overflow-hidden">
+      <div className="relative aspect-square bg-[var(--cream)] overflow-hidden p-2">
         {imgUrl ? (
           <Image
             src={imgUrl}
