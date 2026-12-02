@@ -11,7 +11,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 interface CarouselProps { slides: CarouselSlide[]; sections?: SectionGroup[]; }
 
 /** Fixed-page destinations — no destinationId required. */
-const FIXED_DEST = new Set(["offers", "bundles_page", "gifts_page"]);
+const FIXED_DEST = new Set(["offers", "bundles_page", "gifts_page", "products_page"]);
 
 const isClickable = (s: CarouselSlide) => FIXED_DEST.has(s.destinationType ?? "") || !!(s.destinationType && s.destinationId);
 
@@ -129,6 +129,9 @@ export default function Carousel({ slides, sections = [] }: CarouselProps) {
         break;
       case "gifts_page":
         router.push("/gifts");
+        break;
+      case "products_page":
+        router.push("/products");
         break;
       case "category":
       case "brand":
