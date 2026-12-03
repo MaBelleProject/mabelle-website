@@ -1,6 +1,7 @@
 import CookieConsent from "@/components/analytics/cookie-consent";
 import GoogleAnalytics from "@/components/analytics/google-analytics";
 import FeedbackPopup from "@/components/feedback-popup";
+import WebsitePopupDisplay from "@/components/website-popup";
 import Footer from "@/components/footer";
 import Header from "@/components/header";
 import MenuSidebar from "@/components/menu-sidebar";
@@ -33,13 +34,14 @@ export const metadata: Metadata = {
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const [brands, settings, sections, offers, products, productRatings] = await Promise.all([
+  const [brands, settings, sections, offers, products, productRatings, popup] = await Promise.all([
     cachedStorefrontApi.brands().catch(() => []),
     cachedStorefrontApi.settings().catch(() => null),
     cachedStorefrontApi.sections().catch(() => []),
     cachedStorefrontApi.offers().catch(() => []),
     cachedStorefrontApi.products().catch(() => []),
     cachedStorefrontApi.allProductRatings().catch(() => []),
+    cachedStorefrontApi.popup().catch(() => null),
   ]);
   const origins = Object.fromEntries(products.filter(p => p.madeIn).map(p => [p.id, p.madeIn]));
 
@@ -70,6 +72,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                             <Footer settings={settings} />
                             <WhatsAppButton phoneNumber={settings?.phoneNumber} />
                             <FeedbackPopup />
+                            {popup && <WebsitePopupDisplay popup={popup} />}
                             <CookieConsent />
                           </div>
                         </div>

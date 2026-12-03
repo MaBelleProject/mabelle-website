@@ -67,6 +67,13 @@ export interface CarouselSlide {
   createdAt: string; updatedAt: string;
 }
 
+export interface WebsitePopup {
+  id: number; title: string | null; position: number; isActive: boolean; imageUrl: string;
+  displayFrequency: string; startDate: string | null; endDate: string | null;
+  destinationType: string | null; destinationId: number | null;
+  customUrl: string | null; updatedAt: string;
+}
+
 export interface Subsection { id: number; sectionId: number; code: string; name: string; imageUrl?: string | null; }
 export interface Section { id: number; categoryId: number; code: string; name: string; imageUrl?: string | null; displayOrder: number; subsections: Subsection[]; }
 export interface Brand { id: number; code: string; name: string; imageUrl?: string | null; displayOrder: number; sections: Section[]; }
@@ -370,6 +377,7 @@ export interface LoyaltySummary {
 
 export const storefrontApi = {
   carousel: () => request<CarouselSlide[]>('/carousel'),
+  popup: () => request<WebsitePopup | null>('/popup'),
   brands: () => request<Brand[]>('/brands'),
   sections: () => request<SectionGroup[]>('/sections'),
   bestSellers: () => request<Product[]>('/products/best-sellers'),

@@ -18,6 +18,13 @@ async function fetchCarousel() {
   return storefrontApi.carousel();
 }
 
+async function fetchPopup() {
+  'use cache';
+  // No stale window — popup changes should appear within ~30 s of admin save.
+  cacheLife({ stale: 0, revalidate: 30, expire: 3600 });
+  return storefrontApi.popup();
+}
+
 async function fetchBrands() {
   'use cache';
   cacheLife('hours');
@@ -137,6 +144,7 @@ async function fetchProduct(id: number) {
 
 export const cachedStorefrontApi = {
   carousel: fetchCarousel,
+  popup: fetchPopup,
   brands: fetchBrands,
   sections: fetchSections,
   settings: fetchSettings,
