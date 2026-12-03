@@ -334,6 +334,8 @@ export interface OrderQuote {
   freeDelivery?: boolean;
   items: { itemType: string; productName: string; unitPrice: number; quantity: number; totalPrice: number }[];
   subtotal: number; promoCodeAmount: number;
+  /** The signed-in customer's predefined Customer Discount (% of the subtotal) and its amount; 0 when they have none. */
+  clientDiscountPercentage?: number; clientDiscountAmount?: number;
   /** Code of the promo the server applied (also the family promo added automatically) and whether it is the family one. */
   promoCode?: string | null; promoIsFamily?: boolean;
   /** false when the applied offer rules the promo code out; promoNote says why it was limited or not used. */
@@ -434,6 +436,9 @@ export const storefrontApi = {
     request<{ sent: boolean }>('/send-change-password-code', { method: 'POST', body: JSON.stringify({ phone, currentPassword }) }),
   changePassword: (phone: string, currentPassword: string, newPassword: string, code: string) =>
     request<{ success: boolean }>('/change-password', { method: 'POST', body: JSON.stringify({ phone, currentPassword, newPassword, code }) }),
+  // For accounts without an email address: no verification code needed.
+  changePasswordDirect: (phone: string, currentPassword: string, newPassword: string, confirmPassword: string) =>
+    request<{ success: boolean }>('/change-password', { method: 'POST', body: JSON.stringify({ phone, currentPassword, newPassword, confirmPassword }) }),
 
   // ─── Feedback ─────────────────────────────────────────────────────────────
   feedbackPopupStatus: (customerId: number) =>

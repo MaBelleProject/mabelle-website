@@ -371,6 +371,12 @@ export default function ReviewPage() {
             <OfferPicker quote={quote} onSelectOffer={selectOffer} onSelectPromo={selectPromo} />
             <div className="flex flex-col gap-2 text-sm text-stone-600">
               <div className="flex justify-between"><span>Subtotal</span><span>${shownSubtotal.toFixed(2)}</span></div>
+              {!!quote?.clientDiscountAmount && (
+                <div className="flex justify-between text-green-600">
+                  <span className="flex items-center gap-1"><Tag className="w-3.5 h-3.5" /> Customer Discount ({quote.clientDiscountPercentage}%)</span>
+                  <span>-${quote.clientDiscountAmount.toFixed(2)}</span>
+                </div>
+              )}
               {promoDiscount > 0 && (
                 <div>
                   <div className="flex justify-between text-green-600"><span>Promo{promoCodeInUse ? ` (${promoCodeInUse})` : ""}</span><span>-${promoDiscount.toFixed(2)}</span></div>

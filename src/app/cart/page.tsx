@@ -173,6 +173,12 @@ export default function CartPage() {
             <span>Subtotal</span>
             <span>${shownSubtotal.toFixed(2)}</span>
           </div>
+          {!!quote?.clientDiscountAmount && (
+            <div className="flex justify-between text-sm text-green-600 mb-3">
+              <span className="flex items-center gap-1"><Tag className="w-3.5 h-3.5" /> Customer Discount ({quote.clientDiscountPercentage}%)</span>
+              <span>-${quote.clientDiscountAmount.toFixed(2)}</span>
+            </div>
+          )}
           <OfferPicker quote={quote} onSelectOffer={selectOffer} onSelectPromo={selectPromo} />
           {quote && quote.promoCode && quote.promoApplied && quote.promoCodeAmount > 0 && (
             <div className="mb-3">

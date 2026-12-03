@@ -37,6 +37,8 @@ export default function ChangePasswordPage() {
     );
   }
 
+  const hasEmail = !!customer.email;
+
   const setField = (field: string, value: string) => {
     setForm(prev => ({ ...prev, [field]: value }));
     if (errors[field]) setErrors(prev => { const n = { ...prev }; delete n[field]; return n; });
@@ -57,6 +59,18 @@ export default function ChangePasswordPage() {
     if (!validatePasswords()) return;
     setBusy(true);
     setApiError("");
+    if (!hasEmail) {
+      try {
+        await storefrontApi.changePasswordDirect(customer.phone, form.currentPassword, form.newPassword, form.confirmPassword);
+        setDone(true);
+        setTimeout(() => router.push("/"), 2500);
+      } catch (err) {
+        setApiError(err instanceof Error ? err.message : "Failed to change password.");
+      } finally {
+        setBusy(false);
+      }
+      return;
+    }
     try {
       await storefrontApi.sendChangePasswordCode(customer.phone, form.currentPassword);
       setStep("code");
@@ -172,7 +186,9 @@ export default function ChangePasswordPage() {
               disabled={busy}
               className="w-full py-2.5 bg-[var(--brand)] hover:bg-[var(--brand-dark)] text-white text-sm font-semibold rounded-full transition disabled:opacity-60"
             >
-              {busy ? "Sending…" : "Send Verification Code"}
+              {hasEmail
+                ? (busy ? "Sending…" : "Send Verification Code")
+                : (busy ? "Saving…" : "Change Password")}
             </button>
           </form>
         ) : (
