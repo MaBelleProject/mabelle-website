@@ -24,7 +24,7 @@ async function fetchPopup() {
   cacheLife({ stale: 0, revalidate: 30, expire: 3600 });
   return storefrontApi.popup();
 }
-
+//
 async function fetchBrands() {
   'use cache';
   cacheLife('hours');
