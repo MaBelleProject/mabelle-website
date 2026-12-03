@@ -29,9 +29,8 @@ const geist = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 export const instant = false;
 
 // Prevent static prerendering at build time: the layout makes real API calls via
-// cachedStorefrontApi, and the backend is not reachable from Vercel's build workers.
-// Pages are rendered on first request; 'use cache' in the data-fetch functions still
-// caches API responses, so there is no runtime performance regression.
+// cachedStorefrontApi and the backend is not reachable from Vercel's build workers.
+// 'use cache' in the data-fetch functions still caches API responses at runtime.
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
