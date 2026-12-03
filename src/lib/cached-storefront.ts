@@ -5,6 +5,10 @@
  * stale window. During the stale period the browser serves navigations from its own cache
  * with zero server round-trips — this is the fix for repeated GET requests on back-navigation.
  *
+ * Errors are caught INSIDE each cache function so they are handled at the 'use cache' boundary.
+ * Catching outside (at the call site) does not reliably intercept errors that escape the cache
+ * boundary in Next.js 16 with cacheComponents enabled.
+ *
  * DO NOT import this file from "use client" components — use storefrontApi from api.ts instead.
  */
 import { cacheLife } from 'next/cache';
@@ -15,38 +19,38 @@ import { storefrontApi } from './api';
 async function fetchCarousel() {
   'use cache';
   cacheLife('hours');
-  return storefrontApi.carousel();
+  try { return await storefrontApi.carousel(); } catch { return []; }
 }
 
 async function fetchPopup() {
   'use cache';
   // No stale window — popup changes should appear within ~30 s of admin save.
   cacheLife({ stale: 0, revalidate: 30, expire: 3600 });
-  return storefrontApi.popup();
+  try { return await storefrontApi.popup(); } catch { return null; }
 }
-//
+
 async function fetchBrands() {
   'use cache';
   cacheLife('hours');
-  return storefrontApi.brands();
+  try { return await storefrontApi.brands(); } catch { return []; }
 }
 
 async function fetchSections() {
   'use cache';
   cacheLife('hours');
-  return storefrontApi.sections();
+  try { return await storefrontApi.sections(); } catch { return []; }
 }
 
 async function fetchSettings() {
   'use cache';
   cacheLife('hours');
-  return storefrontApi.settings();
+  try { return await storefrontApi.settings(); } catch { return null; }
 }
 
 async function fetchGifts() {
   'use cache';
   cacheLife('hours');
-  return storefrontApi.gifts();
+  try { return await storefrontApi.gifts(); } catch { return []; }
 }
 
 async function fetchGift(id: number) {
@@ -58,13 +62,13 @@ async function fetchGift(id: number) {
 async function fetchGiftCards() {
   'use cache';
   cacheLife('minutes');
-  return storefrontApi.giftCards();
+  try { return await storefrontApi.giftCards(); } catch { return []; }
 }
 
 async function fetchGiftPackaging() {
   'use cache';
   cacheLife('hours');
-  return storefrontApi.giftPackaging();
+  try { return await storefrontApi.giftPackaging(); } catch { return []; }
 }
 
 // minutes profile: stale=5 min, revalidate=1 min, expire=1 hr
@@ -72,7 +76,7 @@ async function fetchGiftPackaging() {
 async function fetchPublicReviews() {
   'use cache';
   cacheLife('minutes');
-  return storefrontApi.publicReviews();
+  try { return await storefrontApi.publicReviews(); } catch { return []; }
 }
 
 async function fetchProductReviews(id: number) {
@@ -84,13 +88,13 @@ async function fetchProductReviews(id: number) {
 async function fetchGeneralReviews() {
   'use cache';
   cacheLife('minutes');
-  return storefrontApi.generalReviews();
+  try { return await storefrontApi.generalReviews(); } catch { return []; }
 }
 
 async function fetchAllProductRatings() {
   'use cache';
   cacheLife('minutes');
-  return storefrontApi.allProductRatings();
+  try { return await storefrontApi.allProductRatings(); } catch { return []; }
 }
 
 async function fetchCountry(id: number) {
@@ -109,19 +113,19 @@ const FIVE_MIN = { stale: 300, revalidate: 300, expire: 3600 } as const;
 async function fetchOffers() {
   'use cache';
   cacheLife(FIVE_MIN);
-  return storefrontApi.offers();
+  try { return await storefrontApi.offers(); } catch { return []; }
 }
 
 async function fetchBestSellers() {
   'use cache';
   cacheLife(FIVE_MIN);
-  return storefrontApi.bestSellers();
+  try { return await storefrontApi.bestSellers(); } catch { return []; }
 }
 
 async function fetchBundles() {
   'use cache';
   cacheLife(FIVE_MIN);
-  return storefrontApi.bundles();
+  try { return await storefrontApi.bundles(); } catch { return []; }
 }
 
 async function fetchBundle(id: number) {
@@ -133,7 +137,7 @@ async function fetchBundle(id: number) {
 async function fetchProducts(params?: Parameters<typeof storefrontApi.products>[0]) {
   'use cache';
   cacheLife(FIVE_MIN);
-  return storefrontApi.products(params);
+  try { return await storefrontApi.products(params); } catch { return []; }
 }
 
 async function fetchProduct(id: number) {
