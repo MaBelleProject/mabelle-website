@@ -52,7 +52,9 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
     }
     throw new ApiError(res.status, await readError(res));
   }
-  return res.json() as Promise<T>;
+  const text = await res.text();
+  if (!text.trim()) return null as T;
+  return JSON.parse(text) as T;
 }
 
 // ─── Types ────────────────────────────────────────────────────────────────────
