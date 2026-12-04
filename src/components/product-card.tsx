@@ -8,6 +8,7 @@ import { useProductRatings } from "@/context/product-ratings-context";
 import { useShowStockLeft } from "@/context/settings-context";
 import type { Product } from "@/lib/api";
 import { fileUrl } from "@/lib/api";
+import { listedOriginalPrice } from "@/lib/format";
 import { offerBadge, offersForProduct } from "@/lib/offers";
 import { AlertTriangle, Heart, Minus, Plus, ShoppingCart, Star } from "lucide-react";
 import Image from "next/image";
@@ -18,6 +19,8 @@ interface ProductCardProps { product: Product; compact?: boolean; }
 
 function computeDisplay(product: Product): { price: number; originalPrice: number | null } {
   const price = parseFloat(product.sellingPrice);
+  const listed = listedOriginalPrice(product);
+  if (listed !== null) return { price, originalPrice: listed };
   const discPct = parseFloat(product.discountPercentage ?? "0");
   if (discPct > 0) {
     const originalPrice = price / (1 - discPct / 100);

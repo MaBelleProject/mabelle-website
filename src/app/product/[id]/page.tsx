@@ -2,7 +2,7 @@ import BackButton from "@/components/back-button";
 import CountryFlag from "@/components/country-flag";
 import { fileUrl } from "@/lib/api";
 import { cachedStorefrontApi } from "@/lib/cached-storefront";
-import { trimZeros } from "@/lib/format";
+import { listedOriginalPrice, trimZeros } from "@/lib/format";
 import { describeOffer, offerBadge, offersForProduct } from "@/lib/offers";
 import { sectionHref } from "@/lib/sections";
 import { AlertTriangle, Check, Star } from "lucide-react";
@@ -54,6 +54,7 @@ async function ProductContent({ params }: PageProps) {
   const discPct = parseFloat(product.discountPercentage ?? "0");
   const isDiscounted = discPct > 0;
   const originalPrice = isDiscounted ? price / (1 - discPct / 100) : null;
+  const listedPrice = listedOriginalPrice(product);
   const outOfStock = product.quantity <= 0;
   // "Only X left" is switched on/off for the whole website in the dashboard settings.
   const showLeft = !!settings?.showStockLeft && !outOfStock;
@@ -126,7 +127,12 @@ async function ProductContent({ params }: PageProps) {
 
           {/* Price */}
           <div className="flex items-baseline gap-3">
-            {isDiscounted ? (
+            {listedPrice !== null ? (
+              <>
+                <span className="text-3xl font-bold text-[var(--brand)]">${price.toFixed(2)}</span>
+                <span className="text-lg text-stone-400 line-through">${listedPrice.toFixed(2)}</span>
+              </>
+            ) : isDiscounted ? (
               <>
                 <span className="text-3xl font-bold text-[var(--brand)]">${price.toFixed(2)}</span>
                 <span className="text-lg text-stone-400 line-through">${originalPrice!.toFixed(2)}</span>

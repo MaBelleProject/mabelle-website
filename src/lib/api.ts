@@ -91,7 +91,7 @@ export interface Product {
   id: number; code: string; name: string; description?: string | null; remarkToCustomer?: string | null;
   status: string; categoryId?: number | null; sectionId?: number | null; subsectionId?: number | null;
   color: string; weightGrams?: string | null; productLenght?: string | null; height?: string | null; width?: string | null;
-  sellingPrice: string; imageUrl?: string | null; shelfLife?: string | null; shelfLifeUnit?: string | null;
+  sellingPrice: string; originalPrice?: string | null; imageUrl?: string | null; shelfLife?: string | null; shelfLifeUnit?: string | null;
   suitableAgeValue?: number | null; suitableAgeUnit?: string | null;
   material?: string | null; addOn?: string | null; madeIn: string;
   discountPercentage: string;

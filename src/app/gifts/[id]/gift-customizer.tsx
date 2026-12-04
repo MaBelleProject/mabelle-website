@@ -3,6 +3,7 @@
 import { useCart } from "@/context/cart-context";
 import { useCustomer } from "@/context/customer-context";
 import { fileUrl, type GiftPackage, type GiftPackaging, type GiftProduct, type Product } from "@/lib/api";
+import { listedOriginalPrice } from "@/lib/format";
 import { Check, Minus, Plus, Search, ShoppingCart, Trash2 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -93,6 +94,7 @@ function ProductPicker({ allProducts, selected, stockLeft, onAdd }: {
               <span className="flex-1 min-w-0 flex items-center gap-1.5">
                 <span className="truncate text-stone-700">{p.name}</span>
               </span>
+              {listedOriginalPrice(p) !== null && <span className="text-stone-300 line-through shrink-0">${listedOriginalPrice(p)!.toFixed(2)}</span>}
               <span className="text-stone-400 shrink-0">${parseFloat(p.sellingPrice).toFixed(2)}</span>
               {alreadyIn
                 ? <span className="text-[10px] text-[var(--brand)] font-semibold shrink-0">Added</span>
@@ -283,7 +285,10 @@ export default function GiftCustomizer({
                       </Link>
                     </div>
                     <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5 mt-1.5">
-                      <p className="text-xs text-stone-400 shrink-0">${parseFloat((p as Product).sellingPrice).toFixed(2)} each</p>
+                      <p className="text-xs text-stone-400 shrink-0">
+                        {listedOriginalPrice(p as Product) !== null && <span className="text-stone-300 line-through mr-1">${listedOriginalPrice(p as Product)!.toFixed(2)}</span>}
+                        ${parseFloat((p as Product).sellingPrice).toFixed(2)} each
+                      </p>
                       <div className="flex items-center gap-1.5 ml-auto shrink-0">
                         <Stepper value={sel.quantity} min={0} max={maxQty} onChange={(v) => setQty(sel.productId, v)} />
                         <button type="button" onClick={() => removeProduct(sel.productId)} className="p-1 text-stone-300 hover:text-red-400 transition" aria-label="Remove">

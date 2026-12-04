@@ -3,7 +3,7 @@
 import { productKey, useCart } from "@/context/cart-context";
 import { fileUrl, type Offer, type ProductDetail, storefrontApi } from "@/lib/api";
 import Image from "next/image";
-import { trimZeros } from "@/lib/format";
+import { listedOriginalPrice, trimZeros } from "@/lib/format";
 import { describeOffer, offerBadge, offerEnds, offerScope } from "@/lib/offers";
 import { ArrowRight, BadgePercent, Loader2, ShoppingCart, X } from "lucide-react";
 import Link from "next/link";
@@ -155,6 +155,7 @@ export default function OfferDetailModal({ offer, onClose }: Props) {
                   const justAdded = addedKeys.has(key);
                   const originalPrice = parseFloat(product.sellingPrice);
                   const discounted = discountedPrice(product.sellingPrice);
+                  const listed = listedOriginalPrice(product);
 
                   return (
                     <div key={product.id} className="flex items-center gap-3 rounded-xl border border-[var(--sage-light)] p-3">
@@ -172,6 +173,11 @@ export default function OfferDetailModal({ offer, onClose }: Props) {
                             <>
                               <span className="text-xs font-bold text-[var(--brand)]">${trimZeros(discounted.toFixed(2))}</span>
                               <span className="text-xs text-stone-400 line-through">${trimZeros(product.sellingPrice)}</span>
+                            </>
+                          ) : listed !== null ? (
+                            <>
+                              <span className="text-xs font-bold text-[var(--brand)]">${trimZeros(product.sellingPrice)}</span>
+                              <span className="text-xs text-stone-400 line-through">${trimZeros(listed.toFixed(2))}</span>
                             </>
                           ) : (
                             <span className="text-xs text-stone-600">${trimZeros(product.sellingPrice)}</span>
