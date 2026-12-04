@@ -92,7 +92,6 @@ function summaryRows(o: VoucherOrder): { label: string; value: string; discount?
     o.promoDiscount > 0 ? { label: `Promo code${o.promoCode ? ` (${o.promoCode})` : ""}`, value: `-${money(o.promoDiscount)}`, discount: true } : null,
     o.pointsDiscount > 0 ? { label: `Points used (${o.pointsUsed} pts)`, value: `-${money(o.pointsDiscount)}`, discount: true } : null,
     o.deduction > 0 ? { label: "Other deduction", value: `-${money(o.deduction)}`, discount: true } : null,
-    o.additionalCharge > 0 ? { label: "Additional charge", value: `+${money(o.additionalCharge)}` } : null,
   ];
   return rows.filter((r): r is NonNullable<typeof r> => !!r);
 }
