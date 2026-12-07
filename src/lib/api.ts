@@ -71,7 +71,8 @@ export interface CarouselSlide {
 
 export interface WebsitePopup {
   id: number; title: string | null; position: number; isActive: boolean; imageUrl: string;
-  displayFrequency: string; startDate: string | null; endDate: string | null;
+  displayFrequency: string; audienceType: string | null;
+  startDate: string | null; endDate: string | null;
   destinationType: string | null; destinationId: number | null;
   customUrl: string | null; updatedAt: string;
 }

@@ -7,7 +7,7 @@ interface BestSellersListProps { products: Product[]; }
 export default function BestSellersList({ products }: BestSellersListProps) {
   return (
     <HorizontalRow title="Best Sellers" viewAllHref="/products?collection=best-sellers">
-      {products.map((product) => <ProductCard key={product.id} product={product} compact />)}
+      {products.slice(0, 10).map((product) => <ProductCard key={product.id} product={product} compact />)}
     </HorizontalRow>
   );
 }

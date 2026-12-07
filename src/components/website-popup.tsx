@@ -2,6 +2,7 @@
 
 import type { WebsitePopup } from "@/lib/api";
 import { fileUrl } from "@/lib/api";
+import { useCustomer } from "@/context/customer-context";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -34,15 +35,29 @@ function markShown(frequency: string) {
   } catch {}
 }
 
+function audienceAllowed(audienceType: string | null, isGuest: boolean, frequency: string): boolean {
+  // every_visit always reaches guests regardless of audience targeting
+  if (frequency === "every_visit") return true;
+  if (audienceType === "logged_in_only" && isGuest) return false;
+  if (audienceType === "guests_only" && !isGuest) return false;
+  return true;
+}
+
 export default function WebsitePopupDisplay({ popup }: { popup: WebsitePopup }) {
   const router = useRouter();
+  const { customer, customerReady } = useCustomer();
   const [inDom, setInDom] = useState(false);
   const [visible, setVisible] = useState(false);
   // True once the delayed timer has actually fired — survives Strict Mode cleanup.
   const committed = useRef(false);
 
+  const frequency = popup.displayFrequency;
+
   useEffect(() => {
-    if (!popup.imageUrl || !shouldShowPopup(popup.displayFrequency)) return;
+    // For non-every_visit frequencies, wait until we know the customer state.
+    if (frequency !== "every_visit" && !customerReady) return;
+    if (!popup.imageUrl || !shouldShowPopup(frequency)) return;
+    if (!audienceAllowed(popup.audienceType, !customer, frequency)) return;
 
     setInDom(true);
 
@@ -58,7 +73,7 @@ export default function WebsitePopupDisplay({ popup }: { popup: WebsitePopup }) 
       // roll back the DOM insertion so the second run starts clean.
       if (!committed.current) setInDom(false);
     };
-  }, [popup.imageUrl, popup.displayFrequency]);
+  }, [popup.imageUrl, frequency, popup.audienceType, customer, customerReady]);
 
   const close = () => {
     setVisible(false);
