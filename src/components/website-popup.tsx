@@ -89,6 +89,7 @@ export default function WebsitePopupDisplay({ popup }: { popup: WebsitePopup }) 
       case "product": if (popup.destinationId) router.push(`/product/${popup.destinationId}`); break;
       case "section": if (popup.destinationId) router.push(`/products?sectionId=${popup.destinationId}`); break;
       case "category": if (popup.destinationId) router.push(`/brand/${popup.destinationId}`); break;
+      case "section_group": if (popup.customUrl) router.push(`/section/${popup.customUrl}`); break;
       case "url": if (popup.customUrl) window.open(popup.customUrl, "_blank", "noopener,noreferrer"); break;
     }
     close();
