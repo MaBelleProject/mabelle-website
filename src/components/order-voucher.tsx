@@ -37,6 +37,8 @@ export interface VoucherOrder {
   deliveryCompany?: string | null;
   remark?: string | null;
   lines: VoucherLine[];
+  /** Products given for free: listed after the items with "Free Gift" instead of a price. */
+  freeGifts?: { name: string; quantity: number }[];
   subtotal: number;
   offers: { name: string; amount: number; freeDelivery: boolean }[];
   /** Taken off by offers in total (used when the per-offer amounts are not known). */
@@ -349,6 +351,15 @@ export function OrderVoucher({ order, logoUrl, companyName = "MaBelle Bites" }: 
                 </div>
               )}
               {l.remark && <div style={{ fontSize: 11, color: C.faint, fontStyle: "italic", overflowWrap: "anywhere" }}>{l.remark}</div>}
+            </div>
+          ))}
+          {(order.freeGifts ?? []).map((g, i) => (
+            <div key={`gift-${i}`} style={{ padding: "6px 0", borderTop: order.lines.length || i ? `1px solid ${C.soft}` : undefined }}>
+              <div style={{ display: "flex", alignItems: "flex-start", gap: 6 }}>
+                <span style={{ flex: 1, minWidth: 0, fontWeight: 600, overflowWrap: "anywhere" }}>{g.name}</span>
+                <span style={{ width: 90, textAlign: "right", whiteSpace: "nowrap", color: C.muted }}>{g.quantity} ×</span>
+                <span style={{ width: 70, textAlign: "right", whiteSpace: "nowrap", fontWeight: 700, color: C.green }}>Free Gift</span>
+              </div>
             </div>
           ))}
         </div>

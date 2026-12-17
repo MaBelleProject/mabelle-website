@@ -32,6 +32,9 @@ if (typeof window !== "undefined") {
 
 export function setCustomerToken(token: string | null) { _customerToken = token; }
 
+/** Browser-only: the shared delivery-city request (see storefrontApi.deliveryCities). */
+let _deliveryCities: Promise<StorefrontDeliveryCity[]> | null = null;
+
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const isServer = typeof window === "undefined";
 
@@ -224,6 +227,14 @@ export interface CustomerOrderItem {
   imageUrl?: string | null;
 }
 
+export interface CustomerOrderFreeGift {
+  id: number;
+  productId: number | null;
+  productName: string;
+  quantity: number;
+  imageUrl?: string | null;
+}
+
 export interface CustomerOrder {
   id: number;
   orderNumber: string;
@@ -247,6 +258,8 @@ export interface CustomerOrder {
   orderDiscountAmount: string;
   feedbackSubmitted: boolean;
   items: CustomerOrderItem[];
+  /** Products the shop added for free (no price). */
+  freeGifts?: CustomerOrderFreeGift[];
   offers: { offerName: string; discountAmount: string }[];
   createdAt: string;
 }
@@ -406,7 +419,16 @@ export const storefrontApi = {
   quote: (data: { customerId?: number; procodeId?: number; selectedOfferId?: number; selectedDiscount?: 'offer' | 'promo'; loyaltyPointsUsed?: number; city?: string; items: OrderLine[] }) =>
     request<OrderQuote>('/orders/quote', { method: 'POST', body: JSON.stringify(data) }),
   settings: () => request<Settings | null>('/settings'),
-  deliveryCities: () => request<StorefrontDeliveryCity[]>('/delivery-cities'),
+  deliveryCities: () => {
+    // The city list rarely changes: the browser asks once per page session and shares that request with every
+    // dropdown (cart, checkout, signup, addresses). A failed request is forgotten so the next call retries.
+    if (typeof window === 'undefined') return request<StorefrontDeliveryCity[]>('/delivery-cities');
+    if (!_deliveryCities) {
+      _deliveryCities = request<StorefrontDeliveryCity[]>('/delivery-cities');
+      _deliveryCities.catch(() => { _deliveryCities = null; });
+    }
+    return _deliveryCities;
+  },
   validatePromo: (code: string, phone?: string) =>
     request<{ valid: boolean; promo: PromoCode | null; message?: string }>(
       `/promo-codes/validate?code=${encodeURIComponent(code)}${phone ? `&phone=${encodeURIComponent(phone)}` : ''}`

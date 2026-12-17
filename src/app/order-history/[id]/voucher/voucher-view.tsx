@@ -35,6 +35,7 @@ function toVoucher(o: CustomerOrderDetail): VoucherOrder {
       giftMessage: i.giftMessage,
       remark: i.remark,
     })),
+    freeGifts: (o.freeGifts ?? []).map(g => ({ name: g.productName, quantity: g.quantity })),
     subtotal: n(o.subtotal),
     offers: o.offers.map(x => ({ name: x.offerName, amount: n(x.discountAmount), freeDelivery: x.offerType === "free_delivery" })),
     offerDiscount: n(o.offerDiscountAmount),

@@ -184,6 +184,22 @@ export default function OrderHistoryPage() {
                         <span className="text-sm font-semibold text-stone-800 shrink-0">${trimZeros(item.totalPrice)}</span>
                       </div>
                     ))}
+                    {(order.freeGifts ?? []).map(gift => (
+                      <div key={`gift-${gift.id}`} className="flex items-center gap-3">
+                        <div className="relative w-12 h-12 rounded-xl bg-[var(--cream)] overflow-hidden shrink-0 border border-[var(--sage-light)]">
+                          {gift.imageUrl ? (
+                            <Image src={fileUrl(gift.imageUrl)!} alt={gift.productName} fill sizes="48px" className="object-cover" loading="lazy" />
+                          ) : (
+                            <div className="w-full h-full flex items-center justify-center text-stone-300 text-xl">🎁</div>
+                          )}
+                        </div>
+                        <div className="flex-1 min-w-0">
+                          <p className="min-w-0 text-sm font-medium text-stone-800 break-words">{gift.productName}</p>
+                          <p className="text-xs text-stone-500">{gift.quantity} ×</p>
+                        </div>
+                        <span className="text-sm font-semibold text-[var(--sage)] shrink-0">Free Gift</span>
+                      </div>
+                    ))}
                   </div>
 
                   {/* Totals */}

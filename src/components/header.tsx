@@ -70,7 +70,10 @@ export default function Header({ brands: _brands, settings }: HeaderProps) {
           {/* Logo — absolutely centered */}
           <Link href="/" className="absolute left-1/2 -translate-x-1/2">
             {logoUrl ? (
-              <Image src={logoUrl} alt={settings?.companyName ?? "Mabelle Bites"} height={80} width={200} className="h-20 w-auto object-contain" priority />
+              // CSS sets the height (80px) and lets the width follow the logo's own aspect ratio. width/height are
+              // the logo's ratio at 2× (retina) size, so both rendered sides scale together (no Next.js
+              // "width or height modified, but not the other" warning) and the box keeps its shape while loading.
+              <Image src={logoUrl} alt={settings?.companyName ?? "Mabelle Bites"} width={184} height={160} className="h-20 w-auto object-contain" priority />
             ) : (
               <span className="text-2xl font-bold text-[var(--brand-dark)]">
                 {settings?.companyName ?? "Mabelle Bites"}
